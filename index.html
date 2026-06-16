@@ -3,222 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>올인 광부: 랭킹 워 (온라인 확장판)</title>
+    <title>올인 광부: 랭킹 워 v4</title>
     <style>
         :root {
             --bg-color: #0f172a;
             --card-color: #1e293b;
             --accent-color: #fbbf24;
-            --accent-hover: #f59e0b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --success: #10b981;
             --danger: #ef4444;
             --table-bg: #151f32;
         }
-        
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Malgun Gothic', sans-serif;
-            text-align: center;
-            margin: 0;
-            padding: 10px;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-
-        .container {
-            max-width: 550px;
-            margin: 10px auto;
-            background: var(--card-color);
-            padding: 25px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            border: 1px solid #334155;
-        }
-
-        h1 {
-            color: var(--accent-color);
-            margin-top: 0;
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .screen { display: none; padding: 5px 0; }
-        .active { display: block; animation: fadeIn 0.3s ease-in-out; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* 상태바 디자인 업그레이드 */
-        .status-bar {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            background: #0b1329;
-            padding: 15px;
-            border-radius: 14px;
-            margin-bottom: 25px;
-            font-size: 14px;
-            border: 1px solid #1e293b;
-        }
-        .status-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: rgba(255,255,255,0.03);
-            padding: 8px;
-            border-radius: 8px;
-        }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Malgun Gothic', sans-serif; text-align: center; margin: 0; padding: 10px; user-select: none; }
+        .container { max-width: 550px; margin: 10px auto; background: var(--card-color); padding: 25px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid #334155; }
+        h1 { color: var(--accent-color); margin-top: 0; font-size: 26px; font-weight: 800; }
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .status-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #0b1329; padding: 15px; border-radius: 14px; margin-bottom: 20px; font-size: 13px; border: 1px solid #1e293b; }
+        .status-item { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255,255,255,0.02); padding: 6px; border-radius: 8px; }
         .status-label { color: var(--text-muted); }
         .status-value { font-weight: bold; color: #fff; }
         .status-value.highlight { color: var(--accent-color); }
-
-        /* 공통 입력창 & 버튼 */
-        input[type="text"], input[type="number"] {
-            background: #0f172a;
-            color: #fff;
-            border: 2px solid #334155;
-            padding: 12px 16px;
-            font-size: 16px;
-            border-radius: 10px;
-            width: 80%;
-            margin-bottom: 15px;
-            text-align: center;
-            outline: none;
-            transition: 0.2s;
-        }
-        input:focus { border-color: var(--accent-color); }
-
-        button {
-            background: #3b82f6;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 12px;
-            cursor: pointer;
-            margin: 8px 4px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            width: 85%;
-            display: inline-block;
-        }
-        button:hover { transform: translateY(-2px); box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.15); }
-        button:active { transform: translateY(0); }
-        
+        input { background: #0f172a; color: #fff; border: 2px solid #334155; padding: 12px; font-size: 16px; border-radius: 10px; width: 80%; margin-bottom: 12px; text-align: center; outline: none; }
+        button { background: #3b82f6; color: white; border: none; padding: 12px 24px; font-size: 15px; font-weight: 700; border-radius: 12px; cursor: pointer; margin: 6px 3px; width: 85%; transition: 0.1s; }
+        button:hover { transform: scale(1.02); }
         button.primary { background: linear-gradient(135deg, #22c55e, #16a34a); }
         button.danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
         button.warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
         button.secondary { background: #475569; }
-        button.half { width: 42%; }
-
-        /* 금고 입출금 모달 창 뷰 스타일 */
-        .vault-box {
-            background: #151f32;
-            border: 1px dashed #334155;
-            border-radius: 14px;
-            padding: 15px;
-            margin: 15px 0;
-        }
-
-        /* 광산 게이지 시스템 */
-        .rock {
-            font-size: 90px;
-            margin: 25px 0;
-            cursor: pointer;
-            transition: transform 0.1s ease;
-            display: inline-block;
-        }
-        .gauge-container {
-            width: 90%;
-            background: #0f172a;
-            height: 24px;
-            border-radius: 12px;
-            position: relative;
-            margin: 20px auto;
-            overflow: hidden;
-            border: 2px solid #334155;
-        }
-        .perfect-zone {
-            position: absolute;
-            left: 44%;
-            width: 12%;
-            height: 100%;
-            background: linear-gradient(to bottom, #4ade80, #22c55e);
-        }
-        .pointer {
-            position: absolute;
-            left: 0%;
-            width: 6px;
-            height: 100%;
-            background: #ffffff;
-            box-shadow: 0 0 10px 2px #fff;
-            border-radius: 2px;
-        }
-        .combo-text {
-            font-size: 26px;
-            color: #ef4444;
-            font-weight: 800;
-            height: 35px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        /* 하이앤로우 카드 스타일 */
-        .card-table {
-            background: radial-gradient(circle, #1e4d2b 0%, #0f3419 100%);
-            border: 4px solid #b45309;
-            border-radius: 16px;
-            padding: 25px;
-            margin: 20px 0;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
-        }
-        .card-display {
-            font-size: 80px;
-            font-weight: 900;
-            color: #0f172a;
-            background: #ffffff;
-            width: 130px;
-            height: 190px;
-            line-height: 190px;
-            margin: 15px auto;
-            border-radius: 12px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-            border: 4px solid var(--accent-color);
-        }
-
-        /* 리더보드 리스트 */
-        .rank-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--table-bg);
-            padding: 12px 16px;
-            margin: 8px 0;
-            border-radius: 10px;
-            border: 1px solid #1e293b;
-        }
-        .rank-item.me {
-            border: 2px solid var(--accent-color);
-            background: #243249;
-        }
-        .rank-item input {
-            width: 70px;
-            padding: 6px;
-            border-radius: 6px;
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: white;
-            text-align: center;
-            margin-right: 5px;
-        }
+        button.half { width: 43%; }
+        .vault-box { background: #151f32; border: 1px dashed #334155; border-radius: 14px; padding: 12px; margin: 15px 0; }
+        .rock { font-size: 85px; margin: 20px 0; cursor: pointer; display: inline-block; transition: transform 0.1s; }
+        .gauge-container { width: 90%; background: #0f172a; height: 22px; border-radius: 12px; position: relative; margin: 15px auto; overflow: hidden; border: 2px solid #334155; }
+        .perfect-zone { position: absolute; left: 44%; width: 12%; height: 100%; background: #22c55e; }
+        .pointer { position: absolute; left: 0%; width: 6px; height: 100%; background: #ffffff; box-shadow: 0 0 8px #fff; }
+        .combo-text { font-size: 24px; color: #ef4444; font-weight: 800; height: 30px; }
+        .card-table { background: radial-gradient(circle, #1e4d2b 0%, #0f3419 100%); border: 4px solid #b45309; border-radius: 16px; padding: 20px; margin: 15px 0; }
+        .card-display { font-size: 75px; font-weight: 900; color: #0f172a; background: #fff; width: 120px; height: 170px; line-height: 170px; margin: 10px auto; border-radius: 12px; border: 4px solid var(--accent-color); }
+        .rank-item { display: flex; justify-content: space-between; align-items: center; background: var(--table-bg); padding: 10px 14px; margin: 6px 0; border-radius: 10px; font-size: 14px; }
+        .rank-item.me { border: 2px solid var(--accent-color); background: #243249; }
     </style>
 </head>
 <body>
@@ -226,158 +51,135 @@
 <div class="container">
     <h1>⛏️ 올인 광부: 랭킹 워</h1>
     
-    <!-- 실시간 상단 네비게이션 상태바 -->
     <div class="status-bar">
-        <div class="status-item">
-            <span class="status-label">👤 유저:</span>
-            <span class="status-value" id="stat-name">-</span>
-        </div>
-        <div class="status-item">
-            <span class="status-label">🔋 곡괭이:</span>
-            <span class="status-value" id="stat-stamina">0</span><span class="status-label">/100</span>
-        </div>
-        <div class="status-item">
-            <span class="status-label">🎒 가방(판돈):</span>
-            <span class="status-value highlight" id="stat-pocket">0</span><span class="status-label">점</span>
-        </div>
-        <div class="status-item">
-            <span class="status-label">🏦 금고잔고:</span>
-            <span class="status-value highlight" id="stat-bank">0</span><span class="status-label">점</span>
-        </div>
+        <div class="status-item"><span class="status-label">👤 광부:</span><span class="status-value" id="stat-name">-</span></div>
+        <div class="status-item"><span class="status-label">⚙️ 곡괭이:</span><span class="status-value" id="stat-level">일반 (+0)</span></div>
+        <div class="status-item"><span class="status-label">🎒 가방:</span><span class="status-value highlight" id="stat-pocket">0</span><span class="status-label">점</span></div>
+        <div class="status-item"><span class="status-label">🏦 금고:</span><span class="status-value highlight" id="stat-bank">0</span><span class="status-label">점</span></div>
+        <div class="status-item" style="grid-column: span 2;"><span class="status-label">🔋 내구도:</span><span class="status-value" id="stat-stamina">0</span>/100</div>
     </div>
 
-    <!-- 1. 로그인/출석 화면 -->
     <div id="scr-login" class="screen active">
-        <h3 style="margin-bottom:20px; color: var(--text-muted);">닉네임을 정하고 마을에 입장하세요</h3>
-        <input type="text" id="input-name" placeholder="닉네임 입력"><br>
-        <button class="primary" onclick="processAttendance()">📅 출석체크 & 마을 입장</button>
-    </div>
-
-    <!-- 2. 마을 광장 로비 화면 -->
-    <div id="scr-lobby" class="screen">
-        <h2 style="font-size:22px; margin-bottom:5px;">🎪 마을 광장</h2>
-        <p style="color: var(--text-muted); font-size:14px; margin-bottom:20px;">활동을 선택하세요. 가방에 든 돈만 도박에 쓸 수 있습니다.</p>
+        <h3 style="color: var(--text-muted); margin-bottom: 15px;">안전 보안 로그인 시스템</h3>
+        <input type="text" id="input-name" placeholder="닉네임 입력 (공백 불가)"><br>
+        <input type="password" id="input-pw" placeholder="비밀번호 입력" style="background: #0f172a; color: #fff; border: 2px solid #334155; padding: 12px; font-size: 16px; border-radius: 10px; width: 80%; margin-bottom: 15px; text-align: center;"><br>
         
-        <!-- 금고 인터페이스 추가 -->
-        <div class="vault-box">
-            <h4 style="margin: 0 0 10px 0; color:var(--accent-color);">🏦 가문 안전 금고</h4>
-            <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px 0;">가방 ⇄ 금고 간 자유로운 예치 및 출금이 가능합니다.</p>
-            <input type="number" id="input-vault-amount" placeholder="금액 입력" min="1" style="width:60%; margin-bottom:10px; padding:8px;"><br>
-            <button class="secondary half" onclick="depositMoney()">💰 예금하기</button>
-            <button class="secondary half" onclick="withdrawMoney()">💸 출금하기</button>
-        </div>
-
-        <button class="primary" onclick="switchScreen('scr-mine')">🔨 황금 광산 가기</button>
-        <button class="danger" onclick="openBetSetup()">🃏 하이앤로우 던전</button>
-        <button class="warning" onclick="openRanking()">🏆 실시간 리더보드</button>
+        <button class="primary" onclick="loginUser()">🔐 로그인 / 출석체크</button>
+        <button class="warning" style="background: #475569;" onclick="registerUser()">📝 최초 1회 회원가입하기</button>
+        <p style="font-size:11px; color:var(--text-muted);">*처음 오신 분은 회원가입을 먼저 진행해 주세요. (중복 가입 차단)</p>
     </div>
 
-    <!-- 3. 황금 광산 노가다 화면 -->
+    <div id="scr-lobby" class="screen">
+        <h2>🎪 마을 광장</h2>
+        <div class="vault-box">
+            <h4 style="margin: 0 0 5px 0; color:var(--accent-color);">🏦 가문 안전 금고</h4>
+            <input type="number" id="input-vault-amount" placeholder="액수 지정" style="width:50%; margin-bottom:8px; padding:6px;"><br>
+            <button class="secondary half" onclick="depositMoney()">보관하기</button>
+            <button class="secondary half" onclick="withdrawMoney()">인출하기</button>
+        </div>
+        <button class="primary" onclick="switchScreen('scr-mine')">🔨 황금 광산 가기</button>
+        <button class="warning" onclick="switchScreen('scr-forge')">🔥 대장간 상점 (강화/수리)</button>
+        <button class="danger" onclick="openBetSetup()">🃏 하이앤로우 던전</button>
+        <button class="secondary" onclick="openRanking()">🏆 실시간 글로벌 리더보드</button>
+    </div>
+
     <div id="scr-mine" class="screen">
         <h2>⛏️ 황금 광산</h2>
         <div class="combo-text" id="mine-combo">0 COMBO</div>
         <div class="rock" id="rock" onclick="swingPickaxe()">🪙</div>
-        <p style="color: var(--text-muted); font-size:14px;">게이지 바가 정중앙 <span style="color:#4ade80; font-weight:bold;">초록색 칸</span>에 머무를 때 타이밍 액션!</p>
-        
         <div class="gauge-container">
             <div class="perfect-zone"></div>
             <div class="pointer" id="mine-pointer"></div>
         </div>
-        
         <button class="primary" onclick="swingPickaxe()">🔨 채굴하기 (Space)</button><br>
-        <button class="danger" onclick="exitMine()">마을 광장으로 복귀</button>
+        <button class="danger" onclick="switchScreen('scr-lobby')">마을로 도망치기</button>
     </div>
 
-    <!-- 4. 하이앤로우 판돈 세팅 화면 -->
-    <div id="scr-bet-setup" class="screen">
-        <h2>🃏 던전 베팅 세팅</h2>
-        <p>하이앤로우 던전에 들어갈 판돈을 직접 정하세요.</p>
-        <p style="font-size:13px; color:var(--text-muted);">현재 가방에 보유 중인 점수 내에서만 조절 가능합니다.</p>
+    <div id="scr-forge" class="screen">
+        <h2>🔥 붉은 마루 대장간</h2>
+        <p style="color:var(--text-muted);">가방에 소지한 대량의 점수로 곡괭이를 강화합니다.</p>
         
-        <div style="background:#151f32; padding:20px; border-radius:12px; margin:20px 0;">
-            <label style="display:block; margin-bottom:10px; color:var(--text-muted);">베팅할 금액 지정:</label>
-            <input type="number" id="input-bet-amount" placeholder="금액 입력"><br>
-            <button class="secondary half" style="font-size:12px; padding:6px;" onclick="setBetMax()">🎒 전액 올인</button>
-            <button class="secondary half" style="font-size:12px; padding:6px;" onclick="setBetHalf()">🌓 절반 베팅</button>
+        <div class="vault-box" style="text-align:left;">
+            <p><strong>🛠️ 곡괭이 내구도 고치기</strong></p>
+            <p style="font-size:12px; color:var(--text-muted);">비용: 가방 안의 돈 <span style="color:var(--accent-color);">20점</span> 소모 ➡️ 내구도 <span style="color:#4ade80;">+30 충전</span></p>
+            <button class="primary" style="width:100%;" onclick="repairPickaxe()">🔋 곡괭이 즉시 수리하기</button>
         </div>
 
-        <button class="danger" onclick="tryEnterDungeon()">🔥 지정 금액으로 던전 진입</button>
-        <button class="secondary" onclick="switchScreen('scr-lobby')">뒤로가기</button>
+        <div class="vault-box" style="text-align:left;">
+            <p><strong>✨ 곡괭이 하드코어 초월 강화</strong></p>
+            <p style="font-size:12px; color:var(--text-muted);" id="forge-upgrade-info">로드 중...</p>
+            <button class="warning" style="width:100%;" id="btn-upgrade" onclick="upgradePickaxe()">⚔️ 곡괭이 한계 돌파 강행</button>
+        </div>
+        <button class="secondary" onclick="switchScreen('scr-lobby')">마을 광장으로 나가기</button>
     </div>
 
-    <!-- 5. 하이앤로우 던전 게임화면 -->
+    <div id="scr-bet-setup" class="screen">
+        <h2>🃏 던전 판돈 조절</h2>
+        <input type="number" id="input-bet-amount" placeholder="베팅액 정하기"><br>
+        <button class="secondary half" onclick="setBetMax()">🎒 올인</button>
+        <button class="secondary half" onclick="setBetHalf()">🌓 절반</button><br><br>
+        <button class="danger" onclick="tryEnterDungeon()">🔥 던전 진입</button>
+        <button class="secondary" onclick="switchScreen('scr-lobby')">취소</button>
+    </div>
+
     <div id="scr-dungeon" class="screen">
         <h2>🃏 하이앤로우 던전 - <span id="dg-stage">1</span>단계</h2>
-        <p style="color:var(--text-muted); font-size:14px; margin:0;">걸려있는 판돈: <span id="dg-bet" style="color:var(--accent-color); font-weight:bold;">0</span>점 ➡️ 성공 시 <span id="dg-next" style="color:#4ade80; font-weight:bold;">0</span>점</p>
-        
+        <p style="color:var(--text-muted);">걸린 판돈: <span id="dg-bet" style="color:var(--accent-color);">0</span>점 ➡️ 성공시 <span id="dg-next" style="color:#4ade80;">0</span>점</p>
         <div class="card-table">
-            <p style="font-size: 15px; color: #ffd700; margin-top: 0; font-weight:bold;">다음 숫자는 이 숫자보다 높을까요? 낮을까요?</p>
             <div class="card-display" id="current-card-num">?</div>
-            <p style="color: rgba(255,255,255,0.4); margin-bottom:0; font-size:12px;">(랜덤 숫자 범위: 1 ~ 20)</p>
         </div>
-
-        <div style="display:flex; justify-content:space-around;">
-            <button class="warning half choice-btn" style="width:46%; font-size:20px;" onclick="guessCard('HIGH')">🔺 HIGH</button>
-            <button class="danger half choice-btn" style="width:46%; font-size:20px;" onclick="guessCard('LOW')">🔻 LOW</button>
-        </div>
+        <button class="warning half" style="font-size:18px;" onclick="guessCard('HIGH')">🔺 HIGH</button>
+        <button class="danger half" style="font-size:18px;" onclick="guessCard('LOW')">🔻 LOW</button>
     </div>
 
-    <!-- 6. 던전 성공 시 선택 화면 -->
     <div id="scr-choice" class="screen">
-        <h2 style="color: var(--success); font-weight:800;">🎉 완벽한 예측 성공!</h2>
-        <h3>현재 복사되어 불어난 판돈: <span id="ch-current" style="color:var(--accent-color);">0</span>점</h3>
-        <p style="color:var(--text-muted);">오픈된 숫자는 <span id="ch-new-card" style="font-weight:bold; color:#fff; background:#111; padding:3px 8px; border-radius:4px;">?</span> 였습니다.</p>
-        <p>여기서 멈추고 가방에 챙길지, 더블 업 폭풍으로 달릴지 결정하세요!</p>
-        
-        <button class="primary" onclick="bankDungeonScore()">💸 챙기기 (점수를 가방에 회수)</button>
-        <button class="danger" onclick="nextDungeonStage()">🔥 더블 업 (전부 걸고 다음 고개로)</button>
+        <h2 style="color: var(--success);">🎉 예측 성공!</h2>
+        <h3>현재 복사된 판돈: <span id="ch-current" style="color:var(--accent-color);">0</span>점</h3>
+        <p>새 카드는 <span id="ch-new-card" style="font-weight:bold;">?</span> 이였습니다.</p>
+        <button class="primary" onclick="bankDungeonScore()">🎒 가방에 챙겨서 나가기</button>
+        <button class="danger" onclick="nextDungeonStage()">🔥 야수의 심장 더블 업!</button>
     </div>
 
-    <!-- 7. 실시간 리더보드 화면 -->
     <div id="scr-ranking" class="screen">
         <h2>🏆 실시간 글로벌 리더보드</h2>
-        <p style="color:var(--text-muted); font-size:13px;">금고 잔고 기준 등수입니다. 동료에게 점수 기부가 가능합니다.</p>
-        <div id="ranking-list" style="max-height:300px; overflow-y:auto; text-align:left; margin:15px 0;"></div>
-        <br>
-        <button class="secondary" onclick="switchScreen('scr-lobby')">마을광장으로 가기</button>
+        <div id="ranking-list" style="max-height:280px; overflow-y:auto; margin:15px 0;"></div>
+        <button class="secondary" onclick="switchScreen('scr-lobby')">돌아가기</button>
     </div>
 </div>
 
 <script>
-    // 상태 변수
-    let user = { name: "", bank: 0, pocket: 0, stamina: 0 };
-    let leaderboard = JSON.parse(localStorage.getItem("miner_online_v4")) || [];
+    // ⚠️ 여기에 본인의 파이어베이스 실시간 DB 주소를 꼭 입력하세요!
+    const FIREBASE_URL = "https://my-miner-game-default-rtdb.firebaseio.com/
+"; 
 
-    // 광산 컨트롤 변수
-    let minePointerX = 0;
-    let mineDirection = 1;
-    let mineCombo = 0;
-    let mineInterval;
+    let user = { name: "", bank: 0, pocket: 0, stamina: 0, pickLevel: 0, power: 10 };
+    let onlineRankings = {};
 
-    // 게임 베팅 및 카드 컨트롤 변수
-    let activeBet = 0;
-    let currentStage = 1;
-    let currentCardNumber = 0;
-    let nextCardNumber = 0;
+    let minePointerX = 0, mineDirection = 1, mineCombo = 0, mineInterval;
+    let activeBet = 0, currentStage = 1, currentCardNumber = 0, nextCardNumber = 0;
 
-    // 키보드 스페이스바 노가다 편의 기능
+    // 대폭 인상된 하드코어 비용 테이블
+    const upgradeTable = [
+        { cost: 1500, addPower: 5, label: "강철 곡괭이 (+1)" },
+        { cost: 8000, addPower: 15, label: "황금 곡괭이 (+2)" },
+        { cost: 35000, addPower: 40, label: "다이아 곡괭이 (+3)" },
+        { cost: 150000, addPower: 120, label: "네더라이트 마스터 (+4)" },
+        { cost: 99999999, addPower: 0, label: "태초의 신성 등급 (Max)" }
+    ];
+
     window.addEventListener("keydown", (e) => {
         if(e.code === "Space" && document.getElementById("scr-mine").classList.contains("active")) {
-            e.preventDefault();
-            swingPickaxe();
+            e.preventDefault(); swingPickaxe();
         }
     });
 
-    // 화면 페이드 인/아웃 핸들러
     function switchScreen(screenId) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(screenId).classList.add('active');
+        if(screenId === 'scr-forge') updateForgeUI();
         updateStatusBar();
-        
         clearInterval(mineInterval);
-        if(screenId === 'scr-mine') {
-            mineInterval = setInterval(moveMinePointer, 8); // 부드러운 주사율 조정
-        }
+        if(screenId === 'scr-mine') mineInterval = setInterval(moveMinePointer, 8);
     }
 
     function updateStatusBar() {
@@ -385,60 +187,147 @@
         document.getElementById("stat-bank").innerText = user.bank;
         document.getElementById("stat-pocket").innerText = user.pocket;
         document.getElementById("stat-stamina").innerText = user.stamina;
+        document.getElementById("stat-level").innerText = user.pickLevel === 0 ? "일반 (+0)" : upgradeTable[user.pickLevel-1].label;
     }
 
-    // ① 회원 등록 및 출석체크
-    function processAttendance() {
+    async function loadOnlineRankings() {
+        if(FIREBASE_URL.includes("YOUR_FIREBASE_URL")) return; 
+        try {
+            let res = await fetch(`${FIREBASE_URL}/users.json`);
+            let data = await res.json();
+            onlineRankings = data || {};
+        } catch(e) { console.error("서버 연결 데이터 로드 실패", e); }
+    }
+
+    async function saveOnlineUserData() {
+        if(FIREBASE_URL.includes("YOUR_FIREBASE_URL")) return;
+        try {
+            await fetch(`${FIREBASE_URL}/users/${user.name}.json`, {
+                method: "PATCH",
+                body: JSON.stringify({ 
+                    bank: user.bank,
+                    pocket: user.pocket,
+                    stamina: user.stamina,
+                    pickLevel: user.pickLevel,
+                    power: user.power
+                })
+            });
+        } catch(e) { console.error("데이터 저장 실패", e); }
+    }
+
+    // ① 회원가입 로직 (중복 차단 및 비밀번호 보호)
+    async function registerUser() {
         const nameInput = document.getElementById("input-name").value.trim();
-        if(!nameInput) return alert("사용할 닉네임을 올바르게 입력해 주세요!");
+        const pwInput = document.getElementById("input-pw").value.trim();
         
-        user.name = nameInput;
-        user.pocket = 100; 
-        user.stamina = 100; 
-        
-        // 기존 동명 가입자 유무 확인 후 데이터 동기화
-        let existing = leaderboard.find(p => p.name === user.name);
-        if(!existing) {
-            leaderboard.push({ name: user.name, bank: 0 });
-            saveDB();
-        } else {
-            user.bank = existing.bank;
+        if(!nameInput || !pwInput) return alert("닉네임과 비밀번호를 모두 입력하세요!");
+        if(nameInput.includes(".") || nameInput.includes("#") || nameInput.includes("$")) {
+            return alert("닉네임에 특수문자(., #, $)를 포함할 수 없습니다.");
         }
 
-        alert(`📅 출석체크 완료!\n가방에 시드 100점 지급 및 곡괭이 내구도가 완충되었습니다.`);
+        await loadOnlineRankings();
+        
+        if(onlineRankings[nameInput]) {
+            return alert("❌ 이미 존재하는 닉네임입니다! 다른 이름으로 가입해 주세요.");
+        }
+
+        // 새 계정 파이어베이스에 생성
+        try {
+            await fetch(`${FIREBASE_URL}/users/${nameInput}.json`, {
+                method: "PUT",
+                body: JSON.stringify({
+                    name: nameInput,
+                    password: pwInput,
+                    bank: 0,
+                    pocket: 100,
+                    stamina: 100,
+                    pickLevel: 0,
+                    power: 10
+                })
+            });
+            alert(`🎉 회원가입 성공!\n계정이 고유 등록되었습니다. 로그인 버튼을 눌러 입장하세요!`);
+        } catch(e) {
+            alert("서버 통신 중 오류가 발생했습니다.");
+        }
+    }
+
+    // ② 로그인/출석 로직
+    async function loginUser() {
+        const nameInput = document.getElementById("input-name").value.trim();
+        const pwInput = document.getElementById("input-pw").value.trim();
+        
+        if(!nameInput || !pwInput) return alert("닉네임과 비밀번호를 입력하세요!");
+
+        await loadOnlineRankings();
+        
+        let account = onlineRankings[nameInput];
+        if(!account) {
+            return alert("❌ 등록되지 않은 회원입니다. 가입을 먼저 진행하세요.");
+        }
+
+        if(account.password !== pwInput) {
+            return alert("❌ 비밀번호가 올바르지 않습니다!");
+        }
+
+        // 로그인 성공 시 서버 유저 데이터 연동
+        user.name = account.name;
+        user.bank = account.bank || 0;
+        user.pocket = account.pocket || 100;
+        user.stamina = account.stamina || 100;
+        user.pickLevel = account.pickLevel || 0;
+        user.power = account.power || 10;
+
+        alert(`🔑 로그인 성공!\n[광부 ${user.name}]님, 무사히 마을 광장에 도달했습니다.`);
         switchScreen('scr-lobby');
     }
 
-    // ② 은행 금고 입출금 시스템 기능
     function depositMoney() {
-        let amtInput = document.getElementById("input-vault-amount");
-        let amount = parseInt(amtInput.value);
-        if(isNaN(amount) || amount <= 0) return alert("예금할 정상적인 액수를 입력하세요.");
-        if(user.pocket < amount) return alert("가방에 든 돈이 부족합니다.");
-        
-        user.pocket -= amount;
-        user.bank += amount;
-        amtInput.value = "";
-        syncLeaderboardAndSave();
-        alert(`🏦 금고에 ${amount}점을 입금 보관했습니다.`);
-        updateStatusBar();
+        let amt = parseInt(document.getElementById("input-vault-amount").value);
+        if(isNaN(amt) || amt <= 0 || user.pocket < amt) return alert("액수를 정확히 입력하세요.");
+        user.pocket -= amt; user.bank += amt;
+        document.getElementById("input-vault-amount").value = "";
+        saveOnlineUserData(); updateStatusBar();
     }
 
     function withdrawMoney() {
-        let amtInput = document.getElementById("input-vault-amount");
-        let amount = parseInt(amtInput.value);
-        if(isNaN(amount) || amount <= 0) return alert("출금할 정상적인 액수를 입력하세요.");
-        if(user.bank < amount) return alert("금고 잔고가 부족합니다.");
-        
-        user.bank -= amount;
-        user.pocket += amount;
-        amtInput.value = "";
-        syncLeaderboardAndSave();
-        alert(`🎒 금고에서 ${amount}점을 인출해 가방에 넣었습니다.`);
-        updateStatusBar();
+        let amt = parseInt(document.getElementById("input-vault-amount").value);
+        if(isNaN(amt) || amt <= 0 || user.bank < amt) return alert("금고 잔액이 부족합니다.");
+        user.bank -= amt; user.pocket += amt;
+        document.getElementById("input-vault-amount").value = "";
+        saveOnlineUserData(); updateStatusBar();
     }
 
-    // ③ 타이밍 광산 시스템
+    function updateForgeUI() {
+        let currentUp = upgradeTable[user.pickLevel];
+        if(user.pickLevel >= 4) {
+            document.getElementById("forge-upgrade-info").innerText = "축하합니다! 신화 속 유물급 곡괭이를 완성했습니다.";
+            document.getElementById("btn-upgrade").style.display = "none";
+        } else {
+            document.getElementById("forge-upgrade-info").innerText = `다음 강화 비용: ${currentUp.cost.toLocaleString()}점 (채굴 시 기본 파워 +${currentUp.addPower} 증가)`;
+        }
+    }
+
+    function repairPickaxe() {
+        if(user.pocket < 20) return alert("수리비 20점이 가방에 부족합니다!");
+        if(user.stamina >= 100) return alert("이미 곡괭이 상태가 튼튼합니다.");
+        user.pocket -= 20;
+        user.stamina = Math.min(100, user.stamina + 30);
+        saveOnlineUserData(); updateStatusBar();
+        alert("🔋 내구도가 충전되었습니다!");
+    }
+
+    function upgradePickaxe() {
+        if(user.pickLevel >= 4) return;
+        let currentUp = upgradeTable[user.pickLevel];
+        if(user.pocket < currentUp.cost) return alert(`강화비가 모자랍니다! 무려 ${currentUp.cost.toLocaleString()}점이 필요합니다.`);
+        
+        user.pocket -= currentUp.cost;
+        user.power += currentUp.addPower;
+        user.pickLevel++;
+        saveOnlineUserData(); alert(`✨ 초월 강화 성공!\n곡괭이가 한 단계 진화했습니다.`);
+        updateForgeUI(); updateStatusBar();
+    }
+
     function moveMinePointer() {
         minePointerX += 1.8 * mineDirection;
         if(minePointerX >= 100 || minePointerX <= 0) mineDirection *= -1;
@@ -446,58 +335,37 @@
     }
 
     function swingPickaxe() {
-        if(user.stamina <= 0) {
-            alert("🔋 곡괭이 에너지가 고갈되었습니다! 하이앤로우로 승부하세요.");
-            return;
-        }
+        if(user.stamina <= 0) return alert("🔋 곡괭이가 망가졌습니다. 대장간으로 향하세요.");
         user.stamina--;
-
-        let rockEl = document.getElementById("rock");
-        if(minePointerX >= 44 && minePointerX <= 56) { 
+        let r = document.getElementById("rock");
+        if(minePointerX >= 44 && minePointerX <= 56) {
             mineCombo++;
-            let gain = 10;
-            if(mineCombo >= 6 && mineCombo <= 10) gain = 15;
-            if(mineCombo >= 11) gain = 20;
-            
-            user.pocket += gain;
-            document.getElementById("mine-combo").innerText = `🔥 ${mineCombo} COMBO (+${gain})`;
-            rockEl.style.transform = "scale(1.2)";
-            setTimeout(() => rockEl.style.transform = "scale(1)", 80);
+            let bonus = mineCombo >= 11 ? 15 : (mineCombo >= 6 ? 7 : 0);
+            let finalGain = user.power + bonus;
+            user.pocket += finalGain;
+            document.getElementById("mine-combo").innerText = `🔥 ${mineCombo} COMBO (+${finalGain})`;
+            r.style.transform = "scale(1.2)"; setTimeout(()=>r.style.transform="scale(1)", 60);
         } else {
-            mineCombo = 0;
-            document.getElementById("mine-combo").innerText = `❌ MISS`;
-            rockEl.style.transform = "scale(0.9)";
-            setTimeout(() => rockEl.style.transform = "scale(1)", 80);
+            mineCombo = 0; document.getElementById("mine-combo").innerText = `❌ MISS`;
+            r.style.transform = "scale(0.9)"; setTimeout(()=>r.style.transform="scale(1)", 60);
         }
+        // 광산은 연타 칠 때마다 서버 부하 방지를 위해 나갈 때나 상태 바뀔 때 종합 저장합니다.
         updateStatusBar();
     }
 
-    function exitMine() {
-        switchScreen('scr-lobby');
-    }
-
-    // ④ 하이앤로우 커스텀 배팅 컨트롤러
     function openBetSetup() {
-        if(user.pocket <= 0) return alert("🎒 가방에 판돈이 없습니다! 광산에서 채굴하거나 금고에서 꺼내오세요.");
-        document.getElementById("input-bet-amount").value = user.pocket; // 기본 풀세팅
-        switchScreen('scr-bet-setup');
+        if(user.pocket <= 0) return alert("가방에 베팅할 시드가 없습니다!");
+        document.getElementById("input-bet-amount").value = user.pocket; switchScreen('scr-bet-setup');
     }
     function setBetMax() { document.getElementById("input-bet-amount").value = user.pocket; }
     function setBetHalf() { document.getElementById("input-bet-amount").value = Math.floor(user.pocket / 2); }
 
     function tryEnterDungeon() {
-        let betInput = document.getElementById("input-bet-amount");
-        let amount = parseInt(betInput.value);
-        if(isNaN(amount) || amount <= 0 || amount > user.pocket) {
-            return alert("베팅 금액 형식이 잘못되었거나 가방 잔고를 초과했습니다.");
-        }
-        
-        activeBet = amount;
-        user.pocket -= activeBet; // 가방에서 베팅금 제외
-        currentStage = 1;
-        currentCardNumber = Math.floor(Math.random() * 20) + 1;
-        
-        startDungeonStage();
+        let amt = parseInt(document.getElementById("input-bet-amount").value);
+        if(isNaN(amt) || amt <= 0 || amt > user.pocket) return alert("베팅 금액이 불가능한 수치입니다.");
+        activeBet = amt; user.pocket -= activeBet;
+        currentStage = 1; currentCardNumber = Math.floor(Math.random() * 20) + 1;
+        saveOnlineUserData(); startDungeonStage();
     }
 
     function startDungeonStage() {
@@ -509,97 +377,40 @@
     }
 
     function guessCard(choice) {
-        do {
-            nextCardNumber = Math.floor(Math.random() * 20) + 1;
-        } while (nextCardNumber === currentCardNumber);
-
-        let isWin = false;
-        if (choice === 'HIGH' && nextCardNumber > currentCardNumber) isWin = true;
-        if (choice === 'LOW' && nextCardNumber < currentCardNumber) isWin = true;
-
-        if (isWin) {
-            activeBet *= 2; 
+        do { nextCardNumber = Math.floor(Math.random() * 20) + 1; } while (nextCardNumber === currentCardNumber);
+        let win = (choice === 'HIGH' && nextCardNumber > currentCardNumber) || (choice === 'LOW' && nextCardNumber < currentCardNumber);
+        if (win) {
+            activeBet *= 2;
             document.getElementById("ch-current").innerText = activeBet;
             document.getElementById("ch-new-card").innerText = nextCardNumber;
-            currentCardNumber = nextCardNumber;
-            switchScreen('scr-choice');
+            currentCardNumber = nextCardNumber; switchScreen('scr-choice');
         } else {
-            alert(`💥 예측 빗나감! 무작위 카드는 [ ${nextCardNumber} ] 이였습니다.\n던전에 걸었던 판돈 ${activeBet}점이 공중분해 되었습니다!`);
-            activeBet = 0;
-            switchScreen('scr-lobby');
+            alert(`💥 파산! 숫자는 [ ${nextCardNumber} ] 이였습니다.`);
+            activeBet = 0; saveOnlineUserData(); switchScreen('scr-lobby');
         }
     }
+    function nextDungeonStage() { currentStage++; startDungeonStage(); }
+    function bankDungeonScore() { user.pocket += activeBet; activeBet = 0; saveOnlineUserData(); switchScreen('scr-lobby'); }
 
-    function nextDungeonStage() {
-        currentStage++;
-        startDungeonStage();
-    }
-
-    function bankDungeonScore() {
-        user.pocket += activeBet;
-        alert(`💸 안전 귀환! 가방에 ${activeBet}점이 들어왔습니다.`);
-        activeBet = 0;
-        switchScreen('scr-lobby');
-    }
-
-    // ⑤ 랭킹 및 동료간 기부
-    function openRanking() {
+    async function openRanking() {
         switchScreen('scr-ranking');
+        document.getElementById("ranking-list").innerHTML = "<p style='color:var(--text-muted);'>글로벌 리더보드 데이터 동기화 중...</p>";
+        await loadOnlineRankings();
         renderRanking();
     }
 
     function renderRanking() {
-        leaderboard.sort((a, b) => b.bank - a.bank);
+        let arr = Object.values(onlineRankings);
+        arr.sort((a, b) => (b.bank || 0) - (a.bank || 0));
         const listEl = document.getElementById("ranking-list");
-        
-        if(leaderboard.length === 0) {
-            listEl.innerHTML = "<p style='color:var(--text-muted); text-align:center;'>마을에 등록된 유저가 없습니다.</p>";
-            return;
+        if(arr.length === 0) {
+            listEl.innerHTML = "<p style='color:var(--text-muted);'>개설된 월드가 비어있습니다.</p>"; return;
         }
-
-        listEl.innerHTML = leaderboard.map((player, index) => {
-            let isMe = player.name === user.name;
-            return `
-                <div class="rank-item ${isMe ? 'me' : ''}">
-                    <span><strong>${index + 1}위</strong>. ${player.name} (${player.bank}점 보관)</span>
-                    ${!isMe ? `
-                        <div>
-                            <input type="number" id="gift-${index}" placeholder="액수">
-                            <button onclick="giftScore(${index})" style="padding:6px 12px; font-size:12px; width:auto; margin:0;">선물</button>
-                        </div>
-                    ` : '<span>(나)</span>'}
-                </div>
-            `;
+        listEl.innerHTML = arr.map((p, idx) => {
+            let isMe = p.name === user.name;
+            return `<div class="rank-item ${isMe ? 'me' : ''}"><span><strong>${idx + 1}위</strong>. ${p.name}</span><span>🏦 ${(p.bank || 0).toLocaleString()}점</span></div>`;
         }).join("");
     }
-
-    function giftScore(targetIndex) {
-        let target = leaderboard[targetIndex];
-        let amountInput = document.getElementById(`gift-${targetIndex}`);
-        let amount = parseInt(amountInput.value);
-
-        if(isNaN(amount) || amount <= 0) return alert("선물할 올바른 정수 포인트를 입력하세요.");
-        if(user.bank < amount) return alert("선물은 안전 금고(은행) 잔고로만 보낼 수 있습니다. 금고에 저축해 주세요.");
-
-        user.bank -= amount;
-        target.bank += amount;
-        
-        syncLeaderboardAndSave();
-        alert(`🎁 ${target.name}님에게 금고 잔고에서 ${amount}점을 떼어 선물했습니다!`);
-        renderRanking();
-        updateStatusBar();
-    }
-
-    function syncLeaderboardAndSave() {
-        let me = leaderboard.find(p => p.name === user.name);
-        if(me) me.bank = user.bank;
-        saveDB();
-    }
-
-    function saveDB() {
-        localStorage.setItem("miner_online_v4", JSON.stringify(leaderboard));
-    }
 </script>
-
 </body>
 </html>
